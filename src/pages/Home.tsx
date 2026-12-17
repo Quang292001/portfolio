@@ -55,19 +55,23 @@ export default function Home() {
         </div>
         <div className="experiments">
           <div className="experiments__head">
-            <p className="eyebrow">BÀI TẬP & THỬ NGHIỆM</p>
-            <p className="experiments__note">Nhỏ hơn và gọn hơn, nhưng là nơi mình thử những thứ mới.</p>
+            <p className="eyebrow">ĐANG LÀM & THỬ NGHIỆM</p>
+            <p className="experiments__note">Bản chơi thử, bản demo và những thứ đang làm dở. Chưa hoàn thiện, nhưng là nơi mình thử cái mới.</p>
           </div>
           <ul className="experiments__list">
             {experiments.map((e) => (
               <li className="experiment" key={e.title}>
                 <span className="experiment__year">{e.year}</span>
                 <div className="experiment__body">
-                  <h3>{e.title}</h3>
+                  <h3>
+                    {e.title}
+                    {e.status && <span className="experiment__status">{e.status}</span>}
+                  </h3>
                   <p>{e.description}</p>
                 </div>
                 <p className="experiment__tags">{e.tags.join(' · ')}</p>
                 <p className="experiment__links">
+                  {e.links.length === 0 && <span className="experiment__private">Chưa công khai</span>}
                   {e.links.map((l) =>
                     l.href.startsWith('/') ? (
                       <Link key={l.label} to={l.href}>{l.label} →</Link>

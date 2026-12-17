@@ -89,55 +89,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'habit-tracker',
-    title: 'Habit Tracker — Study Planner',
-    description:
-      'Ứng dụng theo dõi thói quen học tập (TOEIC, lập trình, thiết kế) với lịch, biểu đồ tiến độ và cách xử lý khi bỏ lỡ một ngày.',
-    tags: ['UI/UX Design', 'React', 'TypeScript'],
-    href: '/projects/habit-tracker',
-    links: [
-      { label: 'Live demo', href: 'https://habit-tracker-two-delta.vercel.app/' },
-      { label: 'Source code', href: 'https://github.com/Quang292001/habit-tracker' },
-    ],
-    stageBg: '#f1ebe0',
-    hero: { image: '/images/hero/habit.jpg', kind: 'Product · TypeScript', exposure: 'ISO 400 · 1/125s' },
-    mockup: {
-      variant: 'split',
-      url: 'habit-tracker / study planner',
-      brand: 'habits.',
-      links: 'Hôm nay     Lịch     Tiến độ',
-      overline: 'STUDY HABIT TRACKER',
-      headline: ['Đều đặn,', 'không áp lực.'],
-      text: ['Theo dõi thói quen học tập.', 'Lỡ một ngày vẫn quay lại được.'],
-      cta: 'Xem case study ↗',
-      image: '/images/habit-card.png',
-    },
-  },
-  {
-    id: 'lumi-beauty',
-    title: 'Lumi Beauty — Flutter Shopping App',
-    description:
-      'App mua mỹ phẩm bằng Flutter, chạy trên Android và web: đăng nhập JWT, cuộn tới đâu tải tới đó, giỏ hàng lưu SQLite, đủ trạng thái tải, lỗi, trống và 17 test.',
-    tags: ['Flutter · Dart', 'REST API · JWT', 'Mobile'],
-    href: '/projects/lumi-beauty',
-    links: [
-      { label: 'Demo bản web', href: 'https://quang292001.github.io/lumi-beauty/' },
-      { label: 'Source code', href: 'https://github.com/Quang292001/lumi-beauty' },
-    ],
-    stageBg: '#e6f0ea',
-    hero: { image: '/images/hero/lumi-beauty.jpg', kind: 'Mobile · Flutter', exposure: 'ISO 200 · 1/125s' },
-    mockup: {
-      variant: 'overlay',
-      url: 'quang292001.github.io/lumi-beauty',
-      brand: 'Lumi Beauty',
-      links: '',
-      overline: '',
-      headline: ['', ''],
-      cta: '',
-      image: '/images/lumi-beauty/all.jpg',
-    },
-  },
-  {
     id: 'firefly-maze',
     title: 'Firefly Maze — Browser Game',
     description:
@@ -212,14 +163,63 @@ export const projects: Project[] = [
   },
 ];
 
-/** Bài tập và thử nghiệm: dự án nhỏ hơn, hiển thị gọn dưới lưới dự án. Link bắt đầu bằng / là trang trong portfolio. */
+/** Đang làm, bản demo và thử nghiệm: hiển thị gọn dưới lưới dự án. Link bắt đầu bằng / là trang trong portfolio. */
 export const experiments: {
   title: string;
   year: string;
+  status?: string;
   description: string;
   tags: string[];
   links: { label: string; href: string }[];
 }[] = [
+  {
+    title: 'Tàng Thư Vỡ — Action Platformer',
+    year: '2026',
+    status: 'Bản chơi thử',
+    description: 'Game hành động màn hình ngang phong cách giấy gấp: Thợ Cắt Giấy cầm kéo lớn chạy, nhảy, lướt và cắt đôi quái giấy trong một thư viện khổng lồ. Chơi bằng bàn phím hoặc nút cảm ứng.',
+    tags: ['Game design', 'Platformer 2D', 'Mobile + desktop'],
+    links: [{ label: 'Chơi thử', href: 'https://tang-thu-vo.vercel.app/' }],
+  },
+  {
+    title: 'Mùa Lúa — Game trồng lúa 3D',
+    year: '2026',
+    status: 'Đang làm',
+    description: 'Cánh đồng lúa 5 giai đoạn đung đưa theo gió bằng shader, chu kỳ ngày đêm theo bảng màu 4 buổi trong Figma, nhân vật lội ruộng làm lúa rẽ ra. Bản đầu, chưa có vòng chơi hoàn chỉnh.',
+    tags: ['Three.js', 'TypeScript', 'Shader'],
+    links: [{ label: 'Source', href: 'https://github.com/Quang292001/mua-lua' }],
+  },
+  {
+    title: 'App Cặp Đôi — Thiết kế sản phẩm',
+    year: '2026',
+    status: 'Đang thiết kế',
+    description: 'App cho hai người yêu nhau xoay quanh một căn nhà thú cưng chung: chó mèo diễn lại mối quan hệ của hai người, camera kiểu Locket, lịch chung. Đã có nghiên cứu thị trường, spec và thiết kế UI; chưa code.',
+    tags: ['UX research', 'Product spec', 'UI design'],
+    links: [],
+  },
+  {
+    title: 'Lumi Beauty — Flutter Shopping App',
+    year: '2026',
+    status: 'Bản demo',
+    description: 'App mua mỹ phẩm bằng Flutter, chạy trên Android và web: đăng nhập JWT, cuộn tới đâu tải tới đó, giỏ hàng lưu SQLite. Dữ liệu từ API luyện tập, thanh toán giả lập.',
+    tags: ['Flutter', 'REST API', 'SQLite'],
+    links: [
+      { label: 'Case study', href: '/projects/lumi-beauty' },
+      { label: 'Demo', href: 'https://quang292001.github.io/lumi-beauty/' },
+      { label: 'Source', href: 'https://github.com/Quang292001/lumi-beauty' },
+    ],
+  },
+  {
+    title: 'Habit Tracker — Study Planner',
+    year: '2026',
+    status: 'Bản demo',
+    description: 'Theo dõi thói quen học tập với lịch, biểu đồ tiến độ và hai lối quay lại khi lỡ một ngày. Chạy hoàn toàn trên trình duyệt, chưa có tài khoản hay đồng bộ.',
+    tags: ['React', 'TypeScript', 'localStorage'],
+    links: [
+      { label: 'Case study', href: '/projects/habit-tracker' },
+      { label: 'Demo', href: 'https://habit-tracker-two-delta.vercel.app/' },
+      { label: 'Source', href: 'https://github.com/Quang292001/habit-tracker' },
+    ],
+  },
   {
     title: 'Film Snake — Browser Game',
     year: '2026',
