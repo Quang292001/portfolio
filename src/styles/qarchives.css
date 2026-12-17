@@ -48,3 +48,44 @@
   .qa-decisions { grid-template-columns: 1fr; }
   .qa-decision { padding: 22px; }
 }
+
+/* ---------- Bộ ảnh cuối trang (1 hoặc nhiều ảnh) ---------- */
+.qa-gallery { display: grid; gap: 24px; }
+.qa-gallery--2 { grid-template-columns: 1fr 1fr; }
+.qa-gallery--2 .qa-shot { padding: 16px; }
+@media (max-width: 767px) { .qa-gallery--2 { grid-template-columns: 1fr; } }
+
+/* ---------- RoboOps: xanh ngọc của bảng điều khiển ---------- */
+.qacs.rocs { --qa-olive: #0f766e; --qa-paper: #f1f5f5; --qa-sand: #e2eaea; --qa-line: #cfdcdc; --qa-ink: #0f1a1f; background: #fafcfc; }
+.rocs .qa-shot { background: #0d1117; }
+.rocs .qa-dark { background: #0d1117; }
+.rocs .qa-dark .section-intro--dark .eyebrow { color: #5eead4; }
+.rocs .qa-dark .code-card { background: #070a0f; border-color: #1f2a37; }
+.rocs .qa-dark .code-card__tree { color: #99f6e4; }
+.rocs .qa-dark .tag-list--dark .tag { background: #132029; color: #99f6e4; }
+.rocs .qa-dark .priorities p, .rocs .qa-dark .next-step p { color: #a7b6c2; }
+.rocs .qa-dark .next-step { background: #132029; }
+
+/* ---------- PropTech: giấy bản vẽ xanh ---------- */
+.qacs.ptcs { --qa-olive: #1f5fbf; --qa-paper: #f3f4f0; --qa-sand: #e2ecfa; --qa-line: #d8dcd3; --qa-ink: #16202b;
+  background: linear-gradient(#e6e8e1 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, #e6e8e1 1px, transparent 1px) 0 0 / 32px 32px, #f8f9f6; }
+.ptcs .cs-section:not(.cs-section--paper):not(.qa-dark) { background: transparent; }
+.ptcs .qa-dark { background: #16202b; }
+.ptcs .qa-dark .section-intro--dark .eyebrow { color: #9cc0f5; }
+.ptcs .qa-dark .code-card { background: #0f161d; border-color: #2a3743; }
+.ptcs .qa-dark .code-card__tree { color: #cfe0f8; }
+.ptcs .qa-dark .tag-list--dark .tag { background: #1b2d47; color: #cfe0f8; }
+.ptcs .qa-dark .priorities p, .ptcs .qa-dark .next-step p { color: #9aa7b3; }
+.ptcs .qa-dark .next-step { background: #1b2d47; }
+
+/* ---------- Lumi Beauty: xanh lá + cam của app ---------- */
+.qacs.lbcs { --qa-olive: #2e7d5b; --qa-paper: #f3f7f4; --qa-sand: #e6f0ea; --qa-line: #d3e3d9; --qa-ink: #1b2a22; background: #fafcfb; }
+.lbcs .qa-shot { padding: 0; overflow: hidden; background: #e6f0ea; }
+.lbcs .qa-shot img { border-radius: 0; box-shadow: none; }
+.lbcs .qa-dark { background: #1e3a2c; }
+.lbcs .qa-dark .section-intro--dark .eyebrow { color: #f8b26a; }
+.lbcs .qa-dark .code-card { background: #142a1f; border-color: #335a46; }
+.lbcs .qa-dark .code-card__tree { color: #d5ecdf; }
+.lbcs .qa-dark .tag-list--dark .tag { background: #284a39; color: #d5ecdf; }
+.lbcs .qa-dark .priorities p, .lbcs .qa-dark .next-step p { color: #b7cfc1; }
+.lbcs .qa-dark .next-step { background: #284a39; }

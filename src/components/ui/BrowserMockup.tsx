@@ -39,13 +39,13 @@ export default function BrowserMockup({ mockup,ctaHref }: { mockup: Project['moc
             <div className="mockup__prop">
               <p className="mockup__overline">{mockup.overline}</p>
               <p className="mockup__headline">
-                {mockup.headline.map((l) => (
-                  <span className="block" key={l}>{l}</span>
+                {mockup.headline.map((l, i) => (
+                  <span className="block" key={i}>{l}</span>
                 ))}
               </p>
               <p className="mockup__text">
-                {mockup.text.map((l) => (
-                  <span className="block" key={l}>{l}</span>
+                {mockup.text.map((l, i) => (
+                  <span className="block" key={i}>{l}</span>
                 ))}
               </p>
               <Cta href={ctaHref}>{mockup.cta}</Cta>
@@ -58,8 +58,8 @@ export default function BrowserMockup({ mockup,ctaHref }: { mockup: Project['moc
             <div className="mockup__overlay">
               <p className="mockup__overline">{mockup.overline}</p>
               <p className="mockup__headline">
-                {mockup.headline.map((l) => (
-                  <span className="block" key={l}>{l}</span>
+                {mockup.headline.map((l, i) => (
+                  <span className="block" key={i}>{l}</span>
                 ))}
               </p>
               <Cta href={ctaHref}>{mockup.cta}</Cta>

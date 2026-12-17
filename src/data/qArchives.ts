@@ -1,13 +1,16 @@
+import type { ProductStudy } from '../pages/ProductCaseStudy';
+
 // Nội dung case study Q.Archives. Số liệu (giá gói, cọc 30%, các bước) lấy từ repo website-studio.
-export const qArchives = {
+export const qArchives: ProductStudy = {
   eyebrow: 'CASE STUDY / WEBSITE ĐẶT LỊCH · UI/UX · FRONTEND',
   title: ['Q.Archives —', 'đặt một buổi chụp trong một trang.'],
   summary:
     'Website cho một studio chụp ảnh concept ở Sài Gòn (thương hiệu giả định). Người xem lướt bộ sưu tập theo concept, chọn gói, chọn ngày giờ còn trống và giữ lịch bằng tiền cọc, tất cả không cần nhắn tin qua lại.',
-  liveDemo: { href: 'https://website-studio-ten.vercel.app/' },
-  figma: {
-    href: 'https://www.figma.com/design/HHHdjlqYYz6j6koO1pyH7G/LUMI-STUDIO-%E2%80%93-Photography-Booking-Website?node-id=16-2&t=UoFnpOsyyVfbWwTG-1',
-  },
+  links: [
+    { label: 'Live demo', href: 'https://website-studio-ten.vercel.app/', icon: 'arrow' },
+    { label: 'Figma', href: 'https://www.figma.com/design/HHHdjlqYYz6j6koO1pyH7G/LUMI-STUDIO-%E2%80%93-Photography-Booking-Website?node-id=16-2&t=UoFnpOsyyVfbWwTG-1', icon: 'figma' },
+  ],
+  hero: { src: '/images/q-archives/home.jpg', w: 1440, h: 900, alt: "Trang chủ Q.Archives: tiêu đề có chân 'Lưu giữ những khung hình đẹp nhất của bạn', nút xem bộ sưu tập và ảnh chân dung lớn bên phải" },
   status:
     'Studio và số điện thoại là giả định. Ảnh trong bộ sưu tập là ảnh demo từ Unsplash (đã ghi nguồn trong repo), không phải ảnh mình chụp. Lịch trống và đơn đặt lịch là dữ liệu mẫu, chưa có backend.',
   metadata: [
@@ -28,6 +31,7 @@ export const qArchives = {
     ],
   },
   flow: {
+    image: { src: '/images/q-archives/booking.jpg', w: 1440, h: 1300, alt: 'Trang đặt lịch Q.Archives: chọn concept, ba thẻ gói Chạm, Kể, Lưu, lịch tháng 11 với ngày còn trống, và cột tóm tắt buổi chụp có tiền cọc 30%' },
     eyebrow: '02 / LUỒNG ĐẶT LỊCH',
     heading: 'Ba câu hỏi, đặt theo thứ tự người ta nghĩ.',
     description:
@@ -64,7 +68,8 @@ export const qArchives = {
       },
     ],
   },
-  collection: {
+  gallery: {
+    images: [{ src: '/images/q-archives/collection.jpg', w: 1440, h: 900, alt: 'Trang bộ sưu tập: bộ lọc theo 5 concept dạng nút tròn, hai menu chọn gói và sắp xếp, lưới ảnh bên dưới' }],
     eyebrow: '04 / BỘ SƯU TẬP',
     heading: 'Mỗi concept, một phiên bản của bạn.',
     description:

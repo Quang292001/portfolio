@@ -1,20 +1,47 @@
-import { ArrowUpRight, Figma, Info } from 'lucide-react';
+import { ArrowUpRight, Figma, Github, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionIntro from '../components/ui/SectionIntro';
 import { TagList } from '../components/ui/Tag';
-import { qArchives as d } from '../data/qArchives';
 
-const IMG = '/images/q-archives';
+type Img = { src: string; w: number; h: number; alt: string };
+type Item = { eyebrow: string; title: string; text: string };
 
-export default function QArchivesCaseStudy() {
-  const { challenge, flow, decisions, collection, implementation } = d;
+export type ProductStudy = {
+  eyebrow: string;
+  title: string[];
+  summary: string;
+  links: { label: string; href: string; icon: 'arrow' | 'figma' | 'github' }[];
+  hero: Img;
+  status: string;
+  metadata: { label: string; value: string }[];
+  challenge: { eyebrow: string; heading: string[]; text: string; goalsTitle: string; goals: { n: string; title: string; text: string }[] };
+  flow: { eyebrow: string; heading: string; description: string; steps: { n: string; title: string; text: string }[]; image: Img };
+  decisions: { eyebrow: string; heading: string; items: Item[] };
+  gallery: { eyebrow: string; heading: string; description: string; images: Img[] };
+  implementation: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    path: string;
+    tree: string[];
+    stack: string[];
+    priorities: { title: string; text: string }[];
+    next: { title: string; text: string };
+  };
+};
+
+const ICONS = { arrow: ArrowUpRight, figma: Figma, github: Github };
+
+// Case study cho dự án sản phẩm (Q.Archives, RoboOps, PropTech). theme là lớp đổi màu trong qarchives.css.
+export default function ProductCaseStudy({ d, theme }: { d: ProductStudy; theme: string }) {
+  const { challenge, flow, decisions, gallery, implementation } = d;
 
   return (
-    <div className="qacs">
-      <section className="cs-intro" aria-labelledby="qa-title">
+    <div className={`qacs ${theme}`}>
+      <section className="cs-intro" aria-labelledby="pcs-title">
         <Link className="cs-back" to="/#projects">← Tất cả dự án</Link>
         <p className="eyebrow">{d.eyebrow}</p>
-        <h1 id="qa-title" className="cs-title qa-title">
+        <h1 id="pcs-title" className="cs-title qa-title">
           {d.title.map((l) => (
             <span className="block" key={l}>{l}</span>
           ))}
@@ -22,21 +49,18 @@ export default function QArchivesCaseStudy() {
         <div className="cs-summary">
           <p className="body">{d.summary}</p>
           <div className="cs-links">
-            <a className="btn qa-btn qa-btn--primary" href={d.liveDemo.href} target="_blank" rel="noreferrer">
-              Live demo <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a className="btn btn--secondary" href={d.figma.href} target="_blank" rel="noreferrer">
-              Figma <Figma size={15} aria-hidden="true" />
-            </a>
+            {d.links.map((l, i) => {
+              const Icon = ICONS[l.icon];
+              return (
+                <a key={l.href} className={`btn ${i === 0 ? 'qa-btn qa-btn--primary' : 'btn--secondary'}`} href={l.href} target="_blank" rel="noreferrer">
+                  {l.label} <Icon size={15} aria-hidden="true" />
+                </a>
+              );
+            })}
           </div>
         </div>
         <figure className="qa-shot">
-          <img
-            src={`${IMG}/home.jpg`}
-            width={1440}
-            height={900}
-            alt="Trang chủ Q.Archives: tiêu đề có chân 'Lưu giữ những khung hình đẹp nhất của bạn', nút xem bộ sưu tập và ảnh chân dung lớn bên phải"
-          />
+          <img src={d.hero.src} width={d.hero.w} height={d.hero.h} alt={d.hero.alt} />
         </figure>
         <dl className="meta-grid">
           {d.metadata.map((m) => (
@@ -93,13 +117,7 @@ export default function QArchivesCaseStudy() {
             ))}
           </ol>
           <figure className="qa-shot qa-shot--tall">
-            <img
-              src={`${IMG}/booking.jpg`}
-              width={1440}
-              height={1300}
-              loading="lazy"
-              alt="Trang đặt lịch Q.Archives: chọn concept, ba thẻ gói Chạm, Kể, Lưu, lịch tháng 11 với ngày còn trống, và cột tóm tắt buổi chụp có tiền cọc 30%"
-            />
+            <img src={flow.image.src} width={flow.image.w} height={flow.image.h} loading="lazy" alt={flow.image.alt} />
           </figure>
         </div>
       </section>
@@ -118,16 +136,14 @@ export default function QArchivesCaseStudy() {
       </section>
 
       <section className="cs-section">
-        <SectionIntro eyebrow={collection.eyebrow} heading={collection.heading} description={collection.description} />
-        <figure className="qa-shot">
-          <img
-            src={`${IMG}/collection.jpg`}
-            width={1440}
-            height={900}
-            loading="lazy"
-            alt="Trang bộ sưu tập: bộ lọc theo 5 concept dạng nút tròn, hai menu chọn gói và sắp xếp, lưới ảnh bên dưới"
-          />
-        </figure>
+        <SectionIntro eyebrow={gallery.eyebrow} heading={gallery.heading} description={gallery.description} />
+        <div className={`qa-gallery qa-gallery--${Math.min(gallery.images.length, 2)}`}>
+          {gallery.images.map((img) => (
+            <figure className="qa-shot" key={img.src}>
+              <img src={img.src} width={img.w} height={img.h} loading="lazy" alt={img.alt} />
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section className="cs-section cs-section--dark qa-dark">

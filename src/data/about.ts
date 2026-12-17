@@ -1,9 +1,9 @@
 export const about = {
   subtitle: 'UI/UX Designer & Frontend Developer · Tp. Hồ Chí Minh · nh.quang29200189@gmail.com · 0342455466',
-  statement: 'Mình yêu cái đẹp, nhưng cái đẹp phải có lý do.',
+  statement: 'Mình thiết kế giao diện như chụp một tấm ảnh: biết người xem sẽ nhìn vào đâu trước.',
   paragraphs: [
-    'Mình theo đuổi sự giao thoa giữa thiết kế trải nghiệm và phát triển giao diện: hiểu vấn đề, tổ chức thông tin, thử nghiệm ý tưởng và hiện thực hóa bằng code.',
-    'Mình yêu thích nghệ thuật nhưng cũng cần mọi thứ hợp lý, nên luôn muốn làm ra sản phẩm vừa đẹp vừa dễ dùng và mang dấu ấn riêng. Một năm theo đuổi nhiếp ảnh giúp mình nhìn ánh sáng, bố cục và màu sắc kỹ hơn; mình mang cách nhìn đó vào từng màn hình mình thiết kế và code.'
+    'Mình là frontend developer làm được cả thiết kế: tự đi từ nghiên cứu, user flow, design system đến code React và TypeScript chạy thật. Gần đây mình tập trung vào hai hướng: giao diện dữ liệu chạy realtime (RoboOps Console) và case study UI/UX có quy trình đầy đủ từ nghiên cứu đến bàn giao (Mặt Bằng PropTech).',
+    'Mình yêu thích nghệ thuật nhưng cũng cần mọi thứ hợp lý, nên mỗi màu, mỗi khoảng trống đều phải trả lời được câu hỏi "để làm gì". Một năm theo đuổi nhiếp ảnh giúp mình nhìn ánh sáng, bố cục và màu sắc kỹ hơn; ngoài giờ, mình làm vài game nhỏ trên trình duyệt để luyện cảm giác điều khiển và chuyển động.',
   ],
   details: [
     { label: 'ĐỊNH HƯỚNG', value: 'Frontend Developer (React) · UI/UX Designer' },
@@ -46,25 +46,25 @@ export const about = {
       summary: 'Từ nhu cầu đến trải nghiệm có cấu trúc.',
       tags: ['User research', 'User flow', 'Wireframe', 'Prototyping', 'Design system'],
       tools: 'Figma · FigJam',
-      output: 'Đầu ra: flow, prototype, UI kit và handoff.',
+      output: 'Đã dùng trong: Mặt Bằng PropTech (nghiên cứu → design system → prototype → bàn giao), Q.Archives (luồng đặt lịch).',
     },
     {
       id: 'frontend',
       icon: 'code',
       title: 'Frontend Development',
       summary: 'Từ bản thiết kế đến giao diện có thể dùng.',
-      tags: ['HTML / CSS', 'JavaScript (ES6+)', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Vite', 'Responsive'],
+      tags: ['HTML / CSS', 'JavaScript (ES6+)', 'TypeScript', 'React', 'Next.js', 'Vite', 'Zustand', 'Three.js', 'Canvas', 'Responsive'],
       tools: 'VS Code · Git · GitHub · Vercel',
-      output: 'Đầu ra: component, responsive UI và tài liệu.',
+      output: 'Đã dùng trong: RoboOps Console (realtime, biểu đồ trực tiếp, 3D), Habit Tracker (TypeScript), các game Canvas và Phaser.',
     },
     {
       id: 'fullstack',
       icon: 'server',
       title: 'Backend & Mobile',
       summary: 'Đủ để làm việc trơn tru với cả hệ thống.',
-      tags: ['RESTful API', 'JWT', '.NET', 'Node.js', 'Java', 'MySQL', 'MongoDB', 'Flutter'],
+      tags: ['RESTful API', 'JWT', 'MQTT', '.NET', 'Node.js', 'Java', 'MySQL', 'MongoDB', 'Docker', 'Flutter'],
       tools: 'Postman · Socket.IO · SQLite',
-      output: 'Đã dùng trong: Shoes Ecommerce (.NET + MySQL), Chat App (Node.js + Socket.IO), Lumi Beauty (Flutter).',
+      output: 'Đã dùng trong: Shoes Ecommerce (.NET + MySQL), RoboOps Console (MQTT + Docker), Chat App (Node.js + Socket.IO), Lumi Beauty (Flutter).',
     },
     {
       id: 'ai',

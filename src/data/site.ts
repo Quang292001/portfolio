@@ -6,7 +6,7 @@ export const site = {
   cvUrl: '/cv/CV_Huynh_Nhat_Quang.pdf', // file nằm trong public/cv → trên web là /cv/...
   cvFileName: 'Huynh-Nhat-Quang-CV.pdf', // tên file khi người dùng tải về
   socials: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/quang-huynh-nhat-27b664284/?isSelfProfile=true' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/quang-huynh-nhat-27b664284/' },
     { label: 'GitHub', href: 'https://github.com/Quang292001' },
   ],
   nav: [

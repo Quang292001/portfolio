@@ -542,3 +542,8 @@ a.mockup__cta { position: relative; z-index: 2; }
 /* Cột code không được đẩy lưới rộng hơn màn hình (khối pre dài cuộn ngang bên trong) */
 .impl > * { min-width: 0; }
 .code-card__tree, .ff-snippet { max-width: 100%; overflow-x: auto; }
+
+/* Chữ trong wireframe và khung điện thoại (trang SHOES): tối thiểu 10–11px để còn đọc được */
+.wf__label, .wf-detail__sizelabel, .wf-cart__line { font-size: 10px; }
+.phone__status, .phone__cat { font-size: 10px; }
+.phone__sizes span, .phone__cta, .phone__line { font-size: 11px; }

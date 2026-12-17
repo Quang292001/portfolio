@@ -24,7 +24,7 @@ export default function Home() {
           <p className="hero__role">{site.role}</p>
           <p className="body body--dark">
             Một năm cầm máy ảnh dạy mình đọc ánh sáng, bố cục và màu sắc. Mình mang cách nhìn đó vào giao diện, rồi tự
-            tay code nó, từ một trang đặt lịch đến một game chạy trên trình duyệt.
+            tay code nó, từ một bảng điều khiển robot chạy realtime đến một game trên trình duyệt.
           </p>
           <div className="hero__actions">
             <Button variant="ice" href="#projects" icon={<ArrowUpRight size={15} />}>Xem dự án</Button>
@@ -56,7 +56,7 @@ export default function Home() {
         <div className="experiments">
           <div className="experiments__head">
             <p className="eyebrow">BÀI TẬP & THỬ NGHIỆM</p>
-            <p className="experiments__note">Nhỏ hơn, không có case study, nhưng là nơi mình thử những thứ mới.</p>
+            <p className="experiments__note">Nhỏ hơn và gọn hơn, nhưng là nơi mình thử những thứ mới.</p>
           </div>
           <ul className="experiments__list">
             {experiments.map((e) => (
@@ -68,9 +68,13 @@ export default function Home() {
                 </div>
                 <p className="experiment__tags">{e.tags.join(' · ')}</p>
                 <p className="experiment__links">
-                  {e.links.map((l) => (
-                    <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
-                  ))}
+                  {e.links.map((l) =>
+                    l.href.startsWith('/') ? (
+                      <Link key={l.label} to={l.href}>{l.label} →</Link>
+                    ) : (
+                      <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+                    ),
+                  )}
                 </p>
               </li>
             ))}

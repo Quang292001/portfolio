@@ -38,29 +38,28 @@ export type Project = {
 /** Dự án chính, theo thứ tự hiển thị. Dự án đầu tiên là thẻ lớn. */
 export const projects: Project[] = [
   {
-    id: 'firefly-maze',
-    title: 'Firefly Maze — Browser Game',
+    id: 'roboops',
+    title: 'RoboOps Console — Robot Fleet Dashboard',
     description:
-      'Game mê cung trên trình duyệt: đom đóm nhặt đốm sáng giữa rừng đêm, né bóng ma. Tự làm từ ý tưởng, nhân vật, bảng màu đến code Canvas.',
-    tags: ['Game Design', 'Graphic & UI', 'JavaScript · Canvas'],
-    href: '/projects/firefly-maze',
+      'Bảng điều khiển realtime cho đội robot kho hàng: 40 tin mỗi giây qua MQTT, biểu đồ trực tiếp, mô hình 3D, gửi lệnh, cảnh báo và công cụ gán nhãn dữ liệu huấn luyện.',
+    tags: ['React 19 · TypeScript', 'Realtime · MQTT', 'Three.js'],
+    href: '/projects/roboops',
     links: [
-      { label: 'Chơi ngay', href: 'https://firefly-maze.vercel.app/' },
-      { label: 'Source code', href: 'https://github.com/Quang292001/firefly-maze' },
-      { label: 'Thiết kế Figma', href: 'https://www.figma.com/design/xmbIACuPCjCvDYtKwmGLCA/Firefly-Maze?node-id=0-1&t=JxCPRF4ggwhISEfG-0' },
+      { label: 'Live demo', href: 'https://roboops-console-five.vercel.app/' },
+      { label: 'Source code', href: 'https://github.com/Quang292001/roboops-console' },
     ],
-    stageBg: '#06141b',
+    stageBg: '#0d1117',
     dark: true,
-    hero: { image: '/images/hero/firefly.jpg', kind: 'Game · Canvas', exposure: 'ISO 3200 · 1/30s' },
+    hero: { image: '/images/hero/roboops.jpg', kind: 'Realtime · TypeScript', exposure: 'ISO 1600 · 1/250s' },
     mockup: {
       variant: 'overlay',
-      url: 'firefly-maze.vercel.app',
-      brand: 'FIREFLY MAZE',
+      url: 'roboops-console-five.vercel.app',
+      brand: 'RoboOps',
       links: '',
       overline: '',
       headline: ['', ''],
       cta: '',
-      image: '/images/firefly/desktop-1-start.png',
+      image: '/images/roboops/card.jpg',
     },
   },
   {
@@ -115,6 +114,77 @@ export const projects: Project[] = [
     },
   },
   {
+    id: 'lumi-beauty',
+    title: 'Lumi Beauty — Flutter Shopping App',
+    description:
+      'App mua mỹ phẩm bằng Flutter, chạy trên Android và web: đăng nhập JWT, cuộn tới đâu tải tới đó, giỏ hàng lưu SQLite, đủ trạng thái tải, lỗi, trống và 17 test.',
+    tags: ['Flutter · Dart', 'REST API · JWT', 'Mobile'],
+    href: '/projects/lumi-beauty',
+    links: [
+      { label: 'Demo bản web', href: 'https://quang292001.github.io/lumi-beauty/' },
+      { label: 'Source code', href: 'https://github.com/Quang292001/lumi-beauty' },
+    ],
+    stageBg: '#e6f0ea',
+    hero: { image: '/images/hero/lumi-beauty.jpg', kind: 'Mobile · Flutter', exposure: 'ISO 200 · 1/125s' },
+    mockup: {
+      variant: 'overlay',
+      url: 'quang292001.github.io/lumi-beauty',
+      brand: 'Lumi Beauty',
+      links: '',
+      overline: '',
+      headline: ['', ''],
+      cta: '',
+      image: '/images/lumi-beauty/all.jpg',
+    },
+  },
+  {
+    id: 'firefly-maze',
+    title: 'Firefly Maze — Browser Game',
+    description:
+      'Game mê cung trên trình duyệt: đom đóm nhặt đốm sáng giữa rừng đêm, né bóng ma. Tự làm từ ý tưởng, nhân vật, bảng màu đến code Canvas.',
+    tags: ['Game Design', 'Graphic & UI', 'JavaScript · Canvas'],
+    href: '/projects/firefly-maze',
+    links: [
+      { label: 'Chơi ngay', href: 'https://firefly-maze.vercel.app/' },
+      { label: 'Source code', href: 'https://github.com/Quang292001/firefly-maze' },
+      { label: 'Thiết kế Figma', href: 'https://www.figma.com/design/xmbIACuPCjCvDYtKwmGLCA/Firefly-Maze?node-id=0-1&t=JxCPRF4ggwhISEfG-0' },
+    ],
+    stageBg: '#06141b',
+    dark: true,
+    hero: { image: '/images/hero/firefly.jpg', kind: 'Game · Canvas', exposure: 'ISO 3200 · 1/30s' },
+    mockup: {
+      variant: 'overlay',
+      url: 'firefly-maze.vercel.app',
+      brand: 'FIREFLY MAZE',
+      links: '',
+      overline: '',
+      headline: ['', ''],
+      cta: '',
+      image: '/images/firefly/desktop-1-start.png',
+    },
+  },
+  {
+    id: 'proptech',
+    title: 'Mặt Bằng — PropTech UI/UX Case Study',
+    description:
+      'Ứng dụng tìm nhà bằng bản đồ cho Thủ Đức: lọc theo khoảng cách đến ga metro, chạm từng phòng trên mặt bằng, tìm nhà bằng một câu nói. Từ nghiên cứu đến bàn giao.',
+    tags: ['UI/UX Design', 'Design System', 'Prototype'],
+    href: '/projects/proptech',
+    links: [{ label: 'Case study đầy đủ', href: 'https://claude.ai/artifact/3vYQ5bZZSccZJt7rEVA2kz' }],
+    stageBg: '#e6ebf2',
+    hero: { image: '/images/hero/proptech.jpg', kind: 'UI/UX · PropTech', exposure: 'ISO 100 · f/8' },
+    mockup: {
+      variant: 'overlay',
+      url: 'mat-bang · proptech',
+      brand: 'Mặt Bằng',
+      links: '',
+      overline: '',
+      headline: ['', ''],
+      cta: '',
+      image: '/images/proptech/4-prototype.jpg',
+    },
+  },
+  {
     id: 'q-archives',
     title: 'Q.Archives — Photography Booking Website',
     description:
@@ -140,59 +210,9 @@ export const projects: Project[] = [
       image: '/images/q-archives.jpg',
     },
   },
-  {
-    id: 'film-snake',
-    title: 'Film Snake — Browser Game',
-    description:
-      'Game rắn săn mồi chủ đề nhiếp ảnh: dải phim đầu máy ảnh nhặt cuộn phim, săn ảnh hiếm để mở khóa album. Ý tưởng, hình vẽ, âm thanh và code Canvas đều tự làm.',
-    tags: ['Game Design', 'Graphic & UI', 'JavaScript · Canvas'],
-    href: '/projects/film-snake',
-    links: [
-      { label: 'Chơi ngay', href: 'https://film-snake.vercel.app/' },
-      { label: 'Source code', href: 'https://github.com/Quang292001/film-snake' },
-    ],
-    stageBg: '#140a0a',
-    dark: true,
-    hero: { image: '/images/hero/film-snake.jpg', kind: 'Game · Canvas', exposure: 'Phim 400 · 36 kiểu' },
-    mockup: {
-      variant: 'overlay',
-      url: 'film-snake.vercel.app',
-      brand: 'FILM SNAKE',
-      links: '',
-      overline: '',
-      headline: ['', ''],
-      cta: '',
-      image: '/images/film-snake/desktop-1-guide.jpg',
-    },
-  },
-  {
-    id: 'crossing-saigon',
-    title: 'Crossing Saigon — Browser Game',
-    description:
-      'Game băng qua đường phố Sài Gòn: nhiếp ảnh gia né xe máy, taxi, xe buýt để tới dãy nhà phố chụp ảnh. Lần đầu dùng Phaser 3, hình vẽ và âm thanh tự làm.',
-    tags: ['Game Design', 'Graphic & UI', 'Phaser 3'],
-    href: '/projects/crossing-saigon',
-    links: [
-      { label: 'Chơi ngay', href: 'https://crossing-saigon.vercel.app/' },
-      { label: 'Source code', href: 'https://github.com/Quang292001/crossing-saigon' },
-    ],
-    stageBg: '#1b1410',
-    dark: true,
-    hero: { image: '/images/hero/crossing-saigon.jpg', kind: 'Game · Phaser 3', exposure: 'ISO 800 · 1/500s' },
-    mockup: {
-      variant: 'overlay',
-      url: 'crossing-saigon.vercel.app',
-      brand: 'CROSSING SAIGON',
-      links: '',
-      overline: '',
-      headline: ['', ''],
-      cta: '',
-      image: '/images/crossing-saigon/desktop-1-splash.jpg',
-    },
-  },
 ];
 
-/** Bài tập và thử nghiệm: nhỏ hơn, không có case study, hiển thị gọn dưới lưới dự án. */
+/** Bài tập và thử nghiệm: dự án nhỏ hơn, hiển thị gọn dưới lưới dự án. Link bắt đầu bằng / là trang trong portfolio. */
 export const experiments: {
   title: string;
   year: string;
@@ -200,6 +220,28 @@ export const experiments: {
   tags: string[];
   links: { label: string; href: string }[];
 }[] = [
+  {
+    title: 'Film Snake — Browser Game',
+    year: '2026',
+    description: 'Game rắn săn mồi chủ đề nhiếp ảnh: dải phim đầu máy ảnh nhặt cuộn phim, săn ảnh hiếm để mở khóa album. Canvas thuần, âm thanh tự tạo bằng Web Audio.',
+    tags: ['Canvas 2D', 'Web Audio', 'localStorage'],
+    links: [
+      { label: 'Case study', href: '/projects/film-snake' },
+      { label: 'Chơi ngay', href: 'https://film-snake.vercel.app/' },
+      { label: 'Source', href: 'https://github.com/Quang292001/film-snake' },
+    ],
+  },
+  {
+    title: 'Crossing Saigon — Browser Game',
+    year: '2026',
+    description: 'Game băng qua đường phố Sài Gòn: nhiếp ảnh gia né xe máy, taxi, xe buýt để tới dãy nhà phố chụp ảnh. Lần đầu dùng Phaser 3, hình vẽ và âm thanh tự làm.',
+    tags: ['Phaser 3', 'Canvas 2D', 'Web Audio'],
+    links: [
+      { label: 'Case study', href: '/projects/crossing-saigon' },
+      { label: 'Chơi ngay', href: 'https://crossing-saigon.vercel.app/' },
+      { label: 'Source', href: 'https://github.com/Quang292001/crossing-saigon' },
+    ],
+  },
   {
     title: 'Nexus — Game Launcher',
     year: '2026',
