@@ -4,7 +4,9 @@ import Button from '../components/ui/Button';
 import HeroVisual from '../components/ui/HeroVisual';
 import ProjectCard from '../components/ui/ProjectCard';
 import SectionIntro from '../components/ui/SectionIntro';
+import Stats from '../components/ui/Stats';
 import { experiments, projects } from '../data/projects';
+import { allProjects } from '../data/allProjects';
 import { site } from '../data/site';
 
 const [featured, ...others] = projects;
@@ -13,14 +15,16 @@ export default function Home() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__main">
-        <div className="hero__copy">
+        <div className="hero__top">
           <p className="eyebrow eyebrow--ice">PORTFOLIO 2026 · TP. HỒ CHÍ MINH</p>
           <p className="hero__greeting">Xin chào, mình là {site.name}</p>
           <h1 id="hero-title" className="hero__title">
             <span className="block">Nhìn như nhiếp ảnh gia.</span>
             <span className="block hero__title-accent">Dựng như lập trình viên.</span>
           </h1>
+        </div>
+        <div className="hero__main">
+        <div className="hero__copy">
           <p className="hero__role">{site.role}</p>
           <p className="body body--dark">
             Một năm cầm máy ảnh dạy mình đọc ánh sáng, bố cục và màu sắc. Mình mang cách nhìn đó vào giao diện, rồi tự
@@ -34,6 +38,7 @@ export default function Home() {
         </div>
         <HeroVisual />
         </div>
+        <Stats />
         <div className="hero__foot">
           <span>{String(projects.length).padStart(2, '0')} KHUNG HÌNH ĐƯỢC CHỌN · CUỘN XUỐNG ĐỂ XEM</span>
           <ArrowDown size={17} aria-hidden="true" />
@@ -59,9 +64,9 @@ export default function Home() {
             <p className="experiments__note">Bản chơi thử, bản demo và những thứ đang làm dở. Chưa hoàn thiện, nhưng là nơi mình thử cái mới.</p>
           </div>
           <ul className="experiments__list">
-            {experiments.map((e) => (
+            {experiments.filter((e) => e.featured).map((e) => (
               <li className="experiment" key={e.title}>
-                <span className="experiment__year">{e.year}</span>
+                <img className="experiment__shot" src={e.image} alt="" loading="lazy" width={960} height={600} />
                 <div className="experiment__body">
                   <h3>
                     {e.title}
@@ -83,6 +88,9 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <Link className="experiments__all" to="/projects">
+            Xem tất cả {allProjects.length} dự án, có tìm kiếm và bộ lọc <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
         {/* <p className="note">
           Các giao diện trên là concept minh họa cho cách trình bày. Thay bằng ảnh sản phẩm, vai trò và đường dẫn thực tế

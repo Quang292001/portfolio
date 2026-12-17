@@ -76,6 +76,20 @@ export const about = {
       output: 'Mình dùng AI như một người cùng làm, rồi tự đọc lại và giải thích được mọi thay đổi.',
     },
   ],
+  // Hành trình học làm game: mỗi game học đúng một thứ mới. Thời gian lấy từ commit đầu tiên của từng repo.
+  games: {
+    heading: 'Học làm game bằng cách làm game.',
+    intro:
+      'Mình học làm game theo cách nhanh nhất mình biết: làm ra game rồi chơi thử. AI (Claude Code) là người code cùng: mình đặt ý tưởng, luật chơi, nhân vật, bảng màu, rồi mô tả cảm giác mình muốn, kiểu "bấm là phải rẽ ngay" hay "cú nhảy phải nặng tay hơn". AI viết code, mình chơi đi chơi lại, đọc từng đoạn để hiểu vì sao nó chạy, rồi sửa tới khi đã tay. Năm game trong chưa đầy bốn tuần dạy mình rằng game hay hay dở thường nằm ở vài trăm mili giây phản hồi, không nằm ở số dòng code.',
+    items: [
+      { time: '11/2026', title: 'Firefly Maze', learned: 'Vòng lặp game trên Canvas 2D, AI cho bốn bóng ma, cho rẽ sớm hoặc trễ để điều khiển không ức chế. Bắt đầu từ một tutorial rồi viết lại.', image: '/images/hero/firefly.jpg', href: '/projects/firefly-maze' },
+      { time: '11/2026', title: 'Film Snake', learned: 'Logic chạy theo nhịp cố định, hình vẽ nội suy giữa hai nhịp để rắn trượt mượt; âm thanh tự tạo bằng Web Audio.', image: '/images/film-snake/desktop-1-guide.jpg', href: '/projects/film-snake' },
+      { time: '11/2026', title: 'Crossing Saigon', learned: 'Lần đầu dùng game engine (Phaser 3): tween cho bước nhảy, rung camera, va chạm hình chữ nhật.', image: '/images/crossing-saigon/desktop-2-play.jpg', href: '/projects/crossing-saigon' },
+      { time: '12/2026', title: 'Mùa Lúa', learned: 'Bước sang 3D với Three.js: shader cho cánh đồng lúa đung đưa theo gió, chu kỳ ngày đêm theo bảng màu thiết kế trong Figma.', image: '/images/thumbs/mua-lua.jpg', href: 'https://github.com/Quang292001/mua-lua' },
+      { time: '12/2026', title: 'Tàng Thư Vỡ', learned: 'Game hành động màn ngang: cảm giác nhảy, lướt, chém, và điều khiển bằng nút cảm ứng trên điện thoại. Đang là bản chơi thử.', image: '/images/thumbs/tang-thu-vo.jpg', href: 'https://tang-thu-vo.vercel.app/' },
+    ],
+    next: 'Đang học tiếp: thiết kế màn chơi, hoạt ảnh nhân vật và cân bằng độ khó, để những bản chơi thử thành game hoàn chỉnh.',
+  },
   process: [
     { n: '01', title: 'Hiểu vấn đề', text: 'Làm rõ mục tiêu, bối cảnh và nhu cầu. Không bắt đầu bằng một màn hình đẹp.', deliverables: 'Brief · Research plan' },
     { n: '02', title: 'Tạo cấu trúc', text: 'Sắp xếp nội dung, vẽ user flow và kiểm tra ý tưởng ở mức wireframe.', deliverables: 'Flow · Wireframe' },

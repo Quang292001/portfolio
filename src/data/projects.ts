@@ -1,5 +1,12 @@
+/** Lĩnh vực và giai đoạn: dùng cho bộ lọc ở trang Dự án. */
+export type Category = 'Frontend' | 'UI/UX' | 'Game' | 'Mobile';
+export type Stage = 'done' | 'demo' | 'wip';
+
 export type Project = {
   id: string;
+  category: Category[];
+  /** Thời điểm làm (commit đầu tiên của repo, hoặc ngày tạo bản thiết kế) */
+  date: string;
   title: string;
   description: string;
   tags: string[];
@@ -39,6 +46,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'roboops',
+    date: '2026-12-11',
+    category: ['Frontend'],
     title: 'RoboOps Console — Robot Fleet Dashboard',
     description:
       'Bảng điều khiển realtime cho đội robot kho hàng: 40 tin mỗi giây qua MQTT, biểu đồ trực tiếp, mô hình 3D, gửi lệnh, cảnh báo và công cụ gán nhãn dữ liệu huấn luyện.',
@@ -64,6 +73,8 @@ export const projects: Project[] = [
   },
   {
     id: 'stride',
+    date: '2026-05-23',
+    category: ['Frontend', 'UI/UX'],
     title: 'SHOES — E-commerce Website',
     description:
       'Cửa hàng giày làm trọn vòng: chọn size, giỏ hàng, đặt hàng, theo dõi đơn và trang quản trị sản phẩm. Frontend React nối API .NET.',
@@ -90,6 +101,8 @@ export const projects: Project[] = [
   },
   {
     id: 'firefly-maze',
+    date: '2026-11-23',
+    category: ['Game'],
     title: 'Firefly Maze — Browser Game',
     description:
       'Game mê cung trên trình duyệt: đom đóm nhặt đốm sáng giữa rừng đêm, né bóng ma. Tự làm từ ý tưởng, nhân vật, bảng màu đến code Canvas.',
@@ -116,6 +129,8 @@ export const projects: Project[] = [
   },
   {
     id: 'proptech',
+    date: '2026-12-11',
+    category: ['UI/UX'],
     title: 'Mặt Bằng — PropTech UI/UX Case Study',
     description:
       'Ứng dụng tìm nhà bằng bản đồ cho Thủ Đức: lọc theo khoảng cách đến ga metro, chạm từng phòng trên mặt bằng, tìm nhà bằng một câu nói. Từ nghiên cứu đến bàn giao.',
@@ -137,6 +152,8 @@ export const projects: Project[] = [
   },
   {
     id: 'q-archives',
+    date: '2026-11-13',
+    category: ['UI/UX', 'Frontend'],
     title: 'Q.Archives — Photography Booking Website',
     description:
       'Website đặt lịch chụp ảnh concept: bộ sưu tập theo concept, ba gói chụp, chọn ngày giờ còn trống và giữ lịch bằng tiền cọc, tất cả trong một trang.',
@@ -166,15 +183,25 @@ export const projects: Project[] = [
 /** Đang làm, bản demo và thử nghiệm: hiển thị gọn dưới lưới dự án. Link bắt đầu bằng / là trang trong portfolio. */
 export const experiments: {
   title: string;
-  year: string;
+  date: string;
+  /** Hiện ở trang chủ (tối đa 4 mục); mọi mục đều có ở trang Dự án */
+  featured?: boolean;
   status?: string;
+  stage: Stage;
+  category: Category[];
+  /** Ảnh thu nhỏ 16:10 */
+  image: string;
   description: string;
   tags: string[];
   links: { label: string; href: string }[];
 }[] = [
   {
     title: 'Tàng Thư Vỡ — Action Platformer',
-    year: '2026',
+    stage: 'wip',
+    category: ['Game'],
+    image: '/images/thumbs/tang-thu-vo.jpg',
+    date: '2026-12-13',
+    featured: true,
     status: 'Bản chơi thử',
     description: 'Game hành động màn hình ngang phong cách giấy gấp: Thợ Cắt Giấy cầm kéo lớn chạy, nhảy, lướt và cắt đôi quái giấy trong một thư viện khổng lồ. Chơi bằng bàn phím hoặc nút cảm ứng.',
     tags: ['Game design', 'Platformer 2D', 'Mobile + desktop'],
@@ -182,7 +209,11 @@ export const experiments: {
   },
   {
     title: 'Mùa Lúa — Game trồng lúa 3D',
-    year: '2026',
+    stage: 'wip',
+    category: ['Game'],
+    image: '/images/thumbs/mua-lua.jpg',
+    date: '2026-12-03',
+    featured: true,
     status: 'Đang làm',
     description: 'Cánh đồng lúa 5 giai đoạn đung đưa theo gió bằng shader, chu kỳ ngày đêm theo bảng màu 4 buổi trong Figma, nhân vật lội ruộng làm lúa rẽ ra. Bản đầu, chưa có vòng chơi hoàn chỉnh.',
     tags: ['Three.js', 'TypeScript', 'Shader'],
@@ -190,7 +221,11 @@ export const experiments: {
   },
   {
     title: 'App Cặp Đôi — Thiết kế sản phẩm',
-    year: '2026',
+    stage: 'wip',
+    category: ['UI/UX', 'Mobile'],
+    image: '/images/thumbs/cap-doi.jpg',
+    date: '2026-11-20',
+    featured: true,
     status: 'Đang thiết kế',
     description: 'App cho hai người yêu nhau xoay quanh một căn nhà thú cưng chung: chó mèo diễn lại mối quan hệ của hai người, camera kiểu Locket, lịch chung. Đã có nghiên cứu thị trường, spec và thiết kế UI; chưa code.',
     tags: ['UX research', 'Product spec', 'UI design'],
@@ -198,7 +233,10 @@ export const experiments: {
   },
   {
     title: 'Lumi Beauty — Flutter Shopping App',
-    year: '2026',
+    stage: 'demo',
+    category: ['Mobile', 'Frontend'],
+    image: '/images/hero/lumi-beauty.jpg',
+    date: '2026-11-14',
     status: 'Bản demo',
     description: 'App mua mỹ phẩm bằng Flutter, chạy trên Android và web: đăng nhập JWT, cuộn tới đâu tải tới đó, giỏ hàng lưu SQLite. Dữ liệu từ API luyện tập, thanh toán giả lập.',
     tags: ['Flutter', 'REST API', 'SQLite'],
@@ -210,7 +248,10 @@ export const experiments: {
   },
   {
     title: 'Habit Tracker — Study Planner',
-    year: '2026',
+    stage: 'demo',
+    category: ['Frontend', 'UI/UX'],
+    image: '/images/hero/habit.jpg',
+    date: '2026-10-29',
     status: 'Bản demo',
     description: 'Theo dõi thói quen học tập với lịch, biểu đồ tiến độ và hai lối quay lại khi lỡ một ngày. Chạy hoàn toàn trên trình duyệt, chưa có tài khoản hay đồng bộ.',
     tags: ['React', 'TypeScript', 'localStorage'],
@@ -222,7 +263,12 @@ export const experiments: {
   },
   {
     title: 'Film Snake — Browser Game',
-    year: '2026',
+    status: 'Game nhỏ',
+    stage: 'done',
+    category: ['Game'],
+    image: '/images/film-snake/desktop-1-guide.jpg',
+    date: '2026-11-27',
+    featured: true,
     description: 'Game rắn săn mồi chủ đề nhiếp ảnh: dải phim đầu máy ảnh nhặt cuộn phim, săn ảnh hiếm để mở khóa album. Canvas thuần, âm thanh tự tạo bằng Web Audio.',
     tags: ['Canvas 2D', 'Web Audio', 'localStorage'],
     links: [
@@ -233,7 +279,11 @@ export const experiments: {
   },
   {
     title: 'Crossing Saigon — Browser Game',
-    year: '2026',
+    status: 'Game nhỏ',
+    stage: 'done',
+    category: ['Game'],
+    image: '/images/crossing-saigon/desktop-2-play.jpg',
+    date: '2026-11-27',
     description: 'Game băng qua đường phố Sài Gòn: nhiếp ảnh gia né xe máy, taxi, xe buýt để tới dãy nhà phố chụp ảnh. Lần đầu dùng Phaser 3, hình vẽ và âm thanh tự làm.',
     tags: ['Phaser 3', 'Canvas 2D', 'Web Audio'],
     links: [
@@ -244,7 +294,11 @@ export const experiments: {
   },
   {
     title: 'Nexus — Game Launcher',
-    year: '2026',
+    status: 'Bài tập',
+    stage: 'demo',
+    category: ['Frontend'],
+    image: '/images/thumbs/nexus.jpg',
+    date: '2026-10-27',
     description: 'Luyện bố cục ứng dụng nhiều khu vực: thư viện, khám phá theo thể loại, tìm kiếm và danh sách yêu thích lưu trên trình duyệt.',
     tags: ['React', 'Vite', 'localStorage'],
     links: [
@@ -255,7 +309,11 @@ export const experiments: {
   },
   {
     title: 'MỘC Studio — Landing Page',
-    year: '2026',
+    status: 'Bài tập',
+    stage: 'demo',
+    category: ['UI/UX', 'Frontend'],
+    image: '/images/thumbs/moc-studio.jpg',
+    date: '2026-11-12',
     description: 'Landing page một trang cho studio ảnh ở Củ Chi: bộ ảnh, bảng gói, quy trình và form đặt lịch. Ý tưởng studio ảnh đầu tiên, sau đó phát triển thành Q.Archives.',
     tags: ['HTML · CSS · JS', 'Responsive'],
     links: [

@@ -4,7 +4,9 @@ import Footer from './components/layout/Footer';
 import About from './pages/About';
 import CaseStudy from './pages/CaseStudy';
 import Home from './pages/Home';
+import Projects from './pages/Projects';
 import ScrollToTop from './components/layout/ScrollToTop';
+import { Shutter, useReveal } from './components/layout/Motion';
 import HabitCaseStudy from './pages/HabitCaseStudy';
 import FireflyCaseStudy from './pages/FireflyCaseStudy';
 import ProductCaseStudy from './pages/ProductCaseStudy';
@@ -16,15 +18,18 @@ import GameCaseStudy from './pages/GameCaseStudy';
 import { filmSnake } from './data/filmSnake';
 import { crossingSaigon } from './data/crossingSaigon';
 export default function App() {
+  useReveal();
   const { pathname } = useLocation();
   return (
     <>
     <ScrollToTop />
+      <Shutter />
       <Navigation />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
           <Route path="/projects/stride" element={<CaseStudy />} />
           <Route path="/projects/habit-tracker" element={<HabitCaseStudy />} />
           <Route path="/projects/firefly-maze" element={<FireflyCaseStudy />} />

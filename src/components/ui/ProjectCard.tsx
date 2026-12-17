@@ -24,7 +24,19 @@ export default function ProjectCard({ project, featured = false, index }: { proj
   return (
     <article className={classes} style={{ '--stage-bg': project.stageBg } as CSSProperties}>
       {/* Vùng trắng: nổi lên khi hover, bấm để sang trang dự án */}
-      <div className={`project-card__preview${clickable ? ' project-card__preview--link' : ''}`}>
+      <div
+        className={`project-card__preview${clickable ? ' project-card__preview--link' : ''}`}
+        onMouseMove={(e) => {
+          // Nghiêng nhẹ theo vị trí chuột (tối đa 3°); CSS tắt hiệu ứng khi giảm chuyển động hoặc màn hình cảm ứng
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 6}deg`);
+          e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 6}deg`);
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.setProperty('--rx', '0deg');
+          e.currentTarget.style.setProperty('--ry', '0deg');
+        }}
+      >
         <BrowserMockup
           mockup={project.mockup}
           ctaHref={project.ctaHref ?? (internal ? project.href : undefined)}

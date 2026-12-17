@@ -29,7 +29,17 @@ export default function HeroVisual() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <Link className="vf__frame" to={p.href} aria-label={`Xem dự án ${p.title}`}>
+      <Link
+        className="vf__frame"
+        to={p.href}
+        aria-label={`Xem dự án ${p.title}`}
+        onMouseMove={(e) => {
+          // Khung lấy nét đi theo con trỏ, như chạm để lấy nét trên máy ảnh
+          const r = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty('--fx', `${((e.clientX - r.left) / r.width) * 100}%`);
+          e.currentTarget.style.setProperty('--fy', `${((e.clientY - r.top) / r.height) * 100}%`);
+        }}
+      >
         {frames.map((f, i) => (
           <img
             key={f.id}
@@ -44,6 +54,7 @@ export default function HeroVisual() {
         <span className="vf__shade" aria-hidden="true" />
         <span className="vf__corners" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="vf__focus" key={`focus-${active}`} aria-hidden="true" />
+        <span className="vf__reticle" aria-hidden="true" />
         <span className="vf__top" aria-hidden="true">
           <span><b className="vf__rec" />KHUNG {n(active)}/{String(frames.length).padStart(2, '0')}</span>
           <span>{p.hero!.exposure}</span>

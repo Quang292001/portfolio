@@ -1,4 +1,5 @@
 import { CodeXml, Download, FileText, Figma, MessagesSquare, Server, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Button from '../components/ui/Button';
 import SectionIntro from '../components/ui/SectionIntro';
 import { TagList } from '../components/ui/Tag';
@@ -98,8 +99,38 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section games-journey" aria-labelledby="games-title">
+        <header className="section-intro">
+          <p className="eyebrow">03 / ĐANG HỌC LÀM GAME</p>
+          <h2 id="games-title" className="heading">{about.games.heading}</h2>
+          <p className="body games-journey__intro">{about.games.intro}</p>
+        </header>
+        <ol className="games-journey__list">
+          {about.games.items.map((g) => {
+            const inner = (
+              <>
+                <img src={g.image} alt="" loading="lazy" width={960} height={600} />
+                <span className="games-journey__time">{g.time}</span>
+                <span className="games-journey__title">{g.title}</span>
+                <span className="games-journey__learned">{g.learned}</span>
+              </>
+            );
+            return (
+              <li key={g.title}>
+                {g.href.startsWith('/') ? (
+                  <Link to={g.href}>{inner}</Link>
+                ) : (
+                  <a href={g.href} target="_blank" rel="noreferrer">{inner}</a>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        <p className="games-journey__next">{about.games.next}</p>
+      </section>
+
       <section className="section process">
-        <SectionIntro eyebrow="03 / CÁCH MÌNH LÀM VIỆC" heading="Từ câu hỏi đúng đến sản phẩm tốt." />
+        <SectionIntro eyebrow="04 / CÁCH MÌNH LÀM VIỆC" heading="Từ câu hỏi đúng đến sản phẩm tốt." />
         <ol className="process__stages">
           {about.process.map((s) => (
             <li className="stage-step" key={s.n}>

@@ -1,0 +1,104 @@
+/* =====================================================================
+   Nâng cấp ấn tượng đầu tiên: font tiêu đề, hero toàn màn, hạt phim,
+   khung lấy nét theo chuột, dải con số, màn trập, hiện dần, thẻ nghiêng.
+   Mọi chuyển động đều tắt khi người xem bật giảm chuyển động.
+   ===================================================================== */
+
+/* ---------- 1. Font tiêu đề: Bricolage Grotesque (có đủ dấu tiếng Việt) ---------- */
+:root { --font-display: 'Bricolage Grotesque', var(--font-sans); }
+.hero__title, .heading, .cs-title, .pj-title, .project__title, .about__statement,
+.pj-card__title, .experiment__body h3, .games-journey__title, .timeline__title, .stats__n {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+.heading { font-weight: 600; letter-spacing: -0.02em; }
+.cs-title { font-weight: 600; letter-spacing: -0.025em; }
+.project__title { font-weight: 600; letter-spacing: -0.01em; }
+
+/* ---------- 2. Hero tối toàn màn, chữ lớn ---------- */
+.hero { min-height: calc(100svh - var(--nav-h)); justify-content: center; gap: 40px; padding-top: 72px; }
+.hero__top { position: relative; display: flex; flex-direction: column; gap: 18px; }
+.hero__title { font-size: clamp(44px, 6.3vw, 96px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.hero__title .block { white-space: nowrap; }
+.hero__main { align-items: center; }
+.hero__main .hero__copy { gap: 18px; max-width: 520px; }
+
+/* Hạt phim: nhiễu SVG phủ mờ, rung nhẹ như phim nhựa */
+.hero::after {
+  content: ''; position: absolute; inset: -50%; z-index: 0; pointer-events: none; opacity: .07; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+.hero > * { position: relative; z-index: 1; }
+@keyframes grain {
+  0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
+}
+
+/* Khung lấy nét đi theo con trỏ trong kính ngắm */
+.vf__reticle {
+  position: absolute; left: var(--fx, 50%); top: var(--fy, 50%); width: 56px; height: 40px; margin: -20px 0 0 -28px;
+  border: 1.5px solid var(--c-light); border-radius: 2px; opacity: 0; pointer-events: none;
+  transition: opacity .2s, left .12s ease-out, top .12s ease-out;
+}
+.vf__reticle::before, .vf__reticle::after { content: ''; position: absolute; left: 50%; top: 50%; background: var(--c-light); }
+.vf__reticle::before { width: 8px; height: 1.5px; margin: -.75px 0 0 -4px; }
+.vf__reticle::after { width: 1.5px; height: 8px; margin: -4px 0 0 -.75px; }
+.vf__frame:hover .vf__reticle { opacity: 1; }
+.vf__frame:hover .vf__focus { display: none; }
+
+/* ---------- 4. Dải con số ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--c-dark-line); }
+.stats > div { padding-right: 24px; }
+.stats > div + div { padding-left: 24px; border-left: 1px solid var(--c-dark-line); }
+.stats dd { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.stats__n { font-size: clamp(40px, 4.2vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.stats > div:first-child .stats__n { color: var(--c-light); }
+.stats__label { font-size: 13px; line-height: 1.5; color: var(--c-dark-muted); }
+
+@media (max-width: 991px) {
+  .hero__title .block { white-space: normal; }
+  .hero__main { align-items: stretch; }
+  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 767px) {
+  .hero { min-height: 0; padding-top: 40px; gap: 28px; }
+  .hero__title { font-size: clamp(40px, 11vw, 52px); }
+  .stats > div { padding-right: 12px; }
+  .stats > div + div { padding-left: 12px; }
+  .stats > div:nth-child(3) { padding-left: 0; }
+}
+
+/* ---------- 3. Màn trập khi đổi trang ---------- */
+.shutter { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.shutter i { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--c-midnight); }
+.shutter i:first-child { top: 0; animation: shutter-top .46s cubic-bezier(.7, 0, .2, 1) forwards; }
+.shutter i:last-child { bottom: 0; animation: shutter-bottom .46s cubic-bezier(.7, 0, .2, 1) forwards; }
+/* đường sáng mảnh ở mép hai lá, như ánh sáng lọt qua khe màn trập */
+.shutter i:first-child { box-shadow: inset 0 -1px 0 rgba(232, 255, 89, .5); }
+.shutter i:last-child { box-shadow: inset 0 1px 0 rgba(232, 255, 89, .5); }
+@keyframes shutter-top { from { transform: translateY(0); } to { transform: translateY(-101%); } }
+@keyframes shutter-bottom { from { transform: translateY(0); } to { transform: translateY(101%); } }
+
+/* ---------- 5. Hiện dần khi cuộn ---------- */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* Thẻ dự án nghiêng nhẹ theo chuột */
+.project-card { perspective: 1200px; }
+.project-card__preview--link { transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.project-card__preview--link:hover,
+.project-card__preview--link:focus-within { transform: translateY(-8px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+@media (hover: none) {
+  .project-card__preview--link:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::after { animation: none; }
+  .vf__reticle { transition: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
+  .project-card__preview--link:hover, .project-card__preview--link:focus-within { transform: translateY(-4px); }
+  .shutter { display: none; }
+}

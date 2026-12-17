@@ -12,6 +12,6 @@ export const site = {
   nav: [
     { label: 'Trang chủ', to: '/' },
     { label: 'Về tôi', to: '/about' },
-    { label: 'Dự án', to: '/#projects' },
+    { label: 'Dự án', to: '/projects' },
   ],
 };

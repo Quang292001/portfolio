@@ -7,6 +7,8 @@ import "./styles/global.css";
 import "./styles/habit.css";
 import "./styles/firefly.css";
 import "./styles/qarchives.css";
+import "./styles/projects.css";
+import "./styles/motion.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
