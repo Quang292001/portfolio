@@ -10,10 +10,22 @@ export const roboops: ProductStudy = {
     { label: 'Live demo', href: 'https://roboops-console-five.vercel.app/', icon: 'arrow' },
     { label: 'Source code', href: 'https://github.com/Quang292001/roboops-console', icon: 'github' },
   ],
+  video: {
+    src: '/video/roboops.webm',
+    caption: 'Quay màn hình 29 giây từ bản demo đang chạy: số liệu trực tiếp, biểu đồ và mô hình 3D, cảnh báo, rồi vẽ một khung gán nhãn.',
+  },
+  metrics: [
+    { value: '~90%', label: 'lần vẽ lại được bớt: 40 tin/giây nhưng chỉ ~4 lần render/giây' },
+    { value: '1,28 MB', label: 'thư viện 3D và MQTT chỉ tải khi cần, không tải lúc mở trang' },
+    { value: '3 giây', label: 'robot im lặng quá 3 giây được báo mất kết nối' },
+    { value: '31', label: 'test tự động (unit + component), chạy trên CI mỗi lần push' },
+  ],
+  metricsNote:
+    'Các con số đo từ code và cấu hình của dự án. Chưa có số liệu vận hành thật (thời gian xử lý sự cố, số robot) vì console chưa chạy với robot và người vận hành thật.',
   hero: {
-    src: '/images/roboops/fleet.jpg',
-    w: 1440,
-    h: 1000,
+    src: '/images/hero/roboops.jpg',
+    w: 1280,
+    h: 800,
     alt: 'Màn Đội robot của RoboOps Console: năm ô chỉ số (robot trực tuyến, đang làm việc, pin trung bình, cảnh báo mở, lưu lượng tin), bản đồ kho với vị trí từng robot, danh sách cảnh báo gần đây và bảng robot',
   },
   status:

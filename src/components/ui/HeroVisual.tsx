@@ -49,6 +49,8 @@ export default function HeroVisual() {
             width={1280}
             height={800}
             loading={i === 0 ? 'eager' : 'lazy'}
+            // React 18 chưa biết fetchPriority, nên truyền thuộc tính HTML viết thường
+            {...({ fetchpriority: i === 0 ? 'high' : 'low' } as object)}
           />
         ))}
         <span className="vf__shade" aria-hidden="true" />

@@ -128,3 +128,26 @@ a.pj-card__main:hover .pj-card__title { text-decoration: underline; text-underli
   .pj-grid--list .pj-card__title { font-size: 16px; }
 }
 @media (max-width: 767px) { .pj-grid--list .pj-card__status { top: 6px; left: 6px; padding: 2px 6px; font-size: 10px; } }
+
+/* ---------- Về tôi: nhiếp ảnh × giao diện ---------- */
+.photo-ui { display: flex; flex-direction: column; gap: 32px; background: var(--c-midnight); }
+.photo-ui .section-intro .eyebrow { color: var(--c-ice); }
+.photo-ui .heading { color: #fff; }
+.photo-ui__intro { max-width: 680px; color: var(--c-dark-muted); }
+.photo-ui__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--c-dark-line); }
+.photo-ui__list li { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 28px 28px 8px 0; }
+.photo-ui__list li + li { padding-left: 28px; border-left: 1px solid var(--c-dark-line); }
+.photo-ui__n { font-family: var(--font-display, var(--font-sans)); font-size: 56px; line-height: 1; font-weight: 700; color: transparent; -webkit-text-stroke: 1px var(--c-light); }
+.photo-ui__list h3 { font-family: var(--font-display, var(--font-sans)); font-size: 22px; font-weight: 600; color: #fff; }
+.photo-ui__list p { font-size: 14px; line-height: 1.7; color: var(--c-dark-muted); }
+.photo-ui__example { margin-top: auto; padding-top: 8px; font-size: 13px; line-height: 1.6; color: var(--c-light); }
+.photo-ui__example:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 991px) {
+  .photo-ui__list { grid-template-columns: 1fr; }
+  .photo-ui__list li { padding: 24px 0; }
+  .photo-ui__list li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--c-dark-line); }
+}
+
+/* Dòng thời gian phản hồi ở footer */
+.footer__reply { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--c-dark-muted); }
+.footer__reply::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }

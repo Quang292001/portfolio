@@ -76,6 +76,16 @@ export const about = {
       output: 'Mình dùng AI như một người cùng làm, rồi tự đọc lại và giải thích được mọi thay đổi.',
     },
   ],
+  // Nhiếp ảnh × giao diện: mỗi nguyên lý gắn với một chỗ đã dùng thật trong dự án
+  photo: {
+    heading: 'Ba điều máy ảnh dạy mình về giao diện.',
+    intro: 'Một năm cầm máy ảnh không làm mình vẽ đẹp hơn, nhưng làm mình nhìn kỹ hơn. Ba nguyên lý dưới đây mình dùng lại gần như mỗi ngày khi thiết kế.',
+    items: [
+      { n: '01', title: 'Chọn một điểm nhìn', text: 'Một tấm ảnh tốt có một chủ thể, phần còn lại lùi ra sau. Mỗi màn hình cũng vậy: một thứ quan trọng nhất, các thứ khác nhường chỗ.', example: 'Mặt Bằng: bản đồ là trung tâm, màu cam chỉ dành cho căn hộ đang được chọn.', href: '/projects/proptech' },
+      { n: '02', title: 'Ánh sáng dẫn mắt', text: 'Mắt người đi tìm chỗ sáng nhất trước. Độ sáng và độ tương phản là công cụ chỉ đường mạnh hơn mũi tên.', example: 'Firefly Maze: thứ gì phát sáng thì quan trọng; nền tối, tường mờ, nhân vật và vật phẩm rực lên.', href: '/projects/firefly-maze' },
+      { n: '03', title: 'Màu là tâm trạng', text: 'Chỉnh màu (color grading) quyết định một bộ ảnh ấm hay lạnh, vui hay lặng. Bảng màu giao diện cũng kể cảm xúc trước khi người dùng đọc chữ.', example: 'Mỗi case study mượn màu của chính sản phẩm: phòng tối đỏ của Film Snake, be và xanh rêu của Q.Archives.', href: '/projects/q-archives' },
+    ],
+  },
   // Hành trình học làm game: mỗi game học đúng một thứ mới. Thời gian lấy từ commit đầu tiên của từng repo.
   games: {
     heading: 'Học làm game bằng cách làm game.',

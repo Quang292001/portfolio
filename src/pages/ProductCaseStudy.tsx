@@ -12,6 +12,11 @@ export type ProductStudy = {
   summary: string;
   links: { label: string; href: string; icon: 'arrow' | 'figma' | 'github' }[];
   hero: Img;
+  /** Video demo thay cho ảnh hero (ảnh hero làm ảnh bìa) */
+  video?: { src: string; caption: string };
+  /** Con số đo được từ chính sản phẩm, kèm nguồn */
+  metrics?: { value: string; label: string }[];
+  metricsNote?: string;
   status: string;
   metadata: { label: string; value: string }[];
   challenge: { eyebrow: string; heading: string[]; text: string; goalsTitle: string; goals: { n: string; title: string; text: string }[] };
@@ -31,6 +36,7 @@ export type ProductStudy = {
 };
 
 const ICONS = { arrow: ArrowUpRight, figma: Figma, github: Github };
+const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Case study cho dự án sản phẩm (Q.Archives, RoboOps, PropTech). theme là lớp đổi màu trong qarchives.css.
 export default function ProductCaseStudy({ d, theme }: { d: ProductStudy; theme: string }) {
@@ -60,8 +66,38 @@ export default function ProductCaseStudy({ d, theme }: { d: ProductStudy; theme:
           </div>
         </div>
         <figure className="qa-shot">
-          <img src={d.hero.src} width={d.hero.w} height={d.hero.h} alt={d.hero.alt} />
+          {d.video ? (
+            // File WebM ghi bằng MediaRecorder không có thời lượng, nên phát lặp như ảnh động thay vì dùng thanh tua
+            <video
+              src={d.video.src}
+              poster={d.hero.src}
+              width={d.hero.w}
+              height={d.hero.h}
+              muted
+              loop
+              playsInline
+              autoPlay={!reduceMotion}
+              controls={reduceMotion}
+              aria-label={d.video.caption}
+            />
+          ) : (
+            <img src={d.hero.src} width={d.hero.w} height={d.hero.h} alt={d.hero.alt} />
+          )}
+          {d.video && <figcaption className="qa-shot__cap">{d.video.caption}</figcaption>}
         </figure>
+        {d.metrics && (
+          <div className="qa-metrics">
+            <dl>
+              {d.metrics.map((m) => (
+                <div key={m.label}>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {d.metricsNote && <p>{d.metricsNote}</p>}
+          </div>
+        )}
         <dl className="meta-grid">
           {d.metadata.map((m) => (
             <div key={m.label}>

@@ -33,6 +33,7 @@ export default function Footer({ heading }: { heading?: ReactNode }) {
           ) : (
             <p className="footer__phone">[SDT] ↗</p>
           )}
+          <p className="footer__reply">Thường phản hồi trong 24 giờ.</p>
           <p className="footer__social">
             {site.socials.filter((s) => s.href).map((s, i) => (
               <span key={s.label}>

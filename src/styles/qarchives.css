@@ -89,3 +89,20 @@
 .lbcs .qa-dark .tag-list--dark .tag { background: #284a39; color: #d5ecdf; }
 .lbcs .qa-dark .priorities p, .lbcs .qa-dark .next-step p { color: #b7cfc1; }
 .lbcs .qa-dark .next-step { background: #284a39; }
+
+/* ---------- Video demo và dải con số đo được ---------- */
+.qa-shot video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 24px 56px rgba(43, 42, 38, .16); background: #000; }
+.qa-shot__cap { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--c-dark-muted); }
+.qacs:not(.rocs) .qa-shot__cap { color: var(--c-muted); }
+.qa-metrics { display: flex; flex-direction: column; gap: 12px; }
+.qa-metrics dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-block: 1px solid var(--qa-line); }
+.qa-metrics dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding: 22px 20px 22px 0; }
+.qa-metrics dl > div + div { padding-left: 20px; border-left: 1px solid var(--qa-line); }
+.qa-metrics dd { margin: 0; font-family: var(--font-display, var(--font-sans)); font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; color: var(--qa-olive); }
+.qa-metrics dt { font-size: 13px; line-height: 1.55; color: var(--c-muted); }
+.qa-metrics > p { font-size: 12px; line-height: 1.6; color: var(--c-muted); }
+@media (max-width: 991px) {
+  .qa-metrics dl { grid-template-columns: repeat(2, 1fr); }
+  .qa-metrics dl > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .qa-metrics dl > div:nth-child(n+3) { border-top: 1px solid var(--qa-line); }
+}

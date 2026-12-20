@@ -96,7 +96,7 @@ export const projects: Project[] = [
       headline: ['Mỗi bước chân.', 'Một dấu ấn.'],
       text: ['Thiết kế nhẹ nhàng. Chuyển động tự do.', 'Tìm đôi giày dành riêng cho bạn.'],
       cta: 'Khám phá bộ sưu tập ↗',
-      image: '/images/shoes.png',
+      image: '/images/shoes-card.jpg',
     },
   },
   {
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       overline: '',
       headline: ['', ''],
       cta: '',
-      image: '/images/firefly/desktop-1-start.png',
+      image: '/images/firefly/card.jpg',
     },
   },
   {

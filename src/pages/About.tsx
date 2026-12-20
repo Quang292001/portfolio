@@ -99,9 +99,27 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section photo-ui" aria-labelledby="photo-title">
+        <header className="section-intro">
+          <p className="eyebrow">03 / NHIẾP ẢNH × GIAO DIỆN</p>
+          <h2 id="photo-title" className="heading">{about.photo.heading}</h2>
+          <p className="body photo-ui__intro">{about.photo.intro}</p>
+        </header>
+        <ol className="photo-ui__list">
+          {about.photo.items.map((p) => (
+            <li key={p.n}>
+              <span className="photo-ui__n" aria-hidden="true">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+              <Link className="photo-ui__example" to={p.href}>{p.example} →</Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="section games-journey" aria-labelledby="games-title">
         <header className="section-intro">
-          <p className="eyebrow">03 / ĐANG HỌC LÀM GAME</p>
+          <p className="eyebrow">04 / ĐANG HỌC LÀM GAME</p>
           <h2 id="games-title" className="heading">{about.games.heading}</h2>
           <p className="body games-journey__intro">{about.games.intro}</p>
         </header>
@@ -130,7 +148,7 @@ export default function About() {
       </section>
 
       <section className="section process">
-        <SectionIntro eyebrow="04 / CÁCH MÌNH LÀM VIỆC" heading="Từ câu hỏi đúng đến sản phẩm tốt." />
+        <SectionIntro eyebrow="05 / CÁCH MÌNH LÀM VIỆC" heading="Từ câu hỏi đúng đến sản phẩm tốt." />
         <ol className="process__stages">
           {about.process.map((s) => (
             <li className="stage-step" key={s.n}>
